@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: API de Clientes - Proyecto Quarkus
+  version: 1.0.0
+  description: >
+    API REST para la gestión de clientes usando Quarkus, Hibernate ORM con Panache y PostgreSQL.
+    Incluye operaciones CRUD básicas.
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor local en modo desarrollo
+
+tags:
+  - name: Clientes
+    description: Operaciones relacionadas al CRUD de clientes
+
+paths:
+  /clientes:
+    get:
+      tags:
+        - Clientes
+      summary: Listar clientes
+      description: Retorna todos los clientes registrados.
+      responses:
+        '200':
+          description: Lista de clientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cliente'
+
+    post:
+      tags:
+        - Clientes
+      summary: Crear cliente
+      description: Registra un nuevo cliente enviando un JSON.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteRequest'
+      responses:
+        '201':
+          description: Cliente creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+
+  /clientes/{id}:
+    get:
+      tags:
+        - Clientes
+      summary: Obtener cliente por ID
+      description: Retorna el cliente si existe.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '404':
+          description: Cliente no encontrado
+
+    put:
+      tags:
+        - Clientes
+      summary: Actualizar cliente
+      description: Actualiza nombre y email del cliente existente.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteRequest'
+      responses:
+        '200':
+          description: Cliente actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+        '404':
+          description: Cliente no encontrado
+
+    delete:
+      tags:
+        - Clientes
+      summary: Eliminar cliente
+      description: Elimina el registro del cliente mediante su ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Cliente eliminado correctamente
+        '404':
+          description: Cliente no encontrado
+
+components:
+  schemas:
+    Cliente:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: "Jeri Sanchez"
+        email:
+          type: string
+          example: "jeri@example.com"
+      required:
+        - nombre
+        - email
+
+    ClienteRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+          example: "Jeri Sanchez"
+        email:
+          type: string
+          example: "jeri@example.com"
+      required:
+        - nombre
+        - email
